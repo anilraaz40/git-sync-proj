@@ -1,12 +1,11 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: S3 Static Website using CloudFormation Git Sync
+Description: Simple S3 Static Website via Git Sync
 
 Resources:
 
   WebsiteBucket:
     Type: AWS::S3::Bucket
     Properties:
-      BucketName: !Sub bookworld-website-${AWS::AccountId}
       WebsiteConfiguration:
         IndexDocument: index.html
 
@@ -24,5 +23,5 @@ Resources:
 
 Outputs:
   WebsiteURL:
-    Description: S3 Website URL
+    Description: Website URL
     Value: !Sub http://${WebsiteBucket}.s3-website-${AWS::Region}.amazonaws.com
