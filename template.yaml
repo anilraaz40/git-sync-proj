@@ -1,27 +1,3 @@
-AWSTemplateFormatVersion: '2010-09-09'
-Description: Simple S3 Static Website via Git Sync
-
-Resources:
-
-  WebsiteBucket:
-    Type: AWS::S3::Bucket
-    Properties:
-      WebsiteConfiguration:
-        IndexDocument: index.html
-
-  WebsiteBucketPolicy:
-    Type: AWS::S3::BucketPolicy
-    Properties:
-      Bucket: !Ref WebsiteBucket
-      PolicyDocument:
-        Version: '2012-10-17'
-        Statement:
-          - Effect: Allow
-            Principal: "*"
-            Action: s3:GetObject
-            Resource: !Sub ${WebsiteBucket.Arn}/*
-
-Outputs:
-  WebsiteURL:
-    Description: Website URL
-    Value: !Sub http://${WebsiteBucket}.s3-website-${AWS::Region}.amazonaws.com
+template-file-path: template.yaml
+parameters: {}
+tags: {}
